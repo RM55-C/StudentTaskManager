@@ -1,0 +1,2 @@
+# StudentTaskManager
+Django Project
