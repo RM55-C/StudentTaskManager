@@ -1,39 +1,39 @@
 # Student Task Manager
 
-A web-based Student Task Manager built using Django and SQLite.
+A web-based Student Task Manager developed using Django and SQLite.
 
-This application helps students create, manage, organize, and track their daily tasks through a simple and user-friendly dashboard.
+The application allows students to create, manage, and track their tasks through a simple dashboard.
 
 ## Features
 
-- User registration and login
-- Secure logout
-- Personal student dashboard
+- User registration
+- User login
+- User logout
+- Personal dashboard
 - Add new tasks
 - Edit existing tasks
 - Delete tasks
 - Mark tasks as completed
-- Task priority levels:
+- Set task priority:
   - Low
   - Medium
   - High
-- Task due dates
+- Set task due dates
 - Automatic overdue task detection
-- Search tasks by title
-- Filter tasks by status
-- Filter tasks by priority
-- Overall task completion percentage
-- Task statistics dashboard
+- Display total number of tasks
+- Display completed tasks
+- Display pending tasks
+- Display overdue tasks
+- Display overall completion percentage
 - User profile page
-- Responsive and clean user interface
 
 ## Technologies Used
 
 - Python
 - Django
 - SQLite
-- HTML5
-- CSS3
+- HTML
+- CSS
 
 ## Project Structure
 
@@ -41,32 +41,40 @@ This application helps students create, manage, organize, and track their daily 
 StudentTaskManager/
 │
 ├── config/
+│   ├── __init__.py
+│   ├── asgi.py
 │   ├── settings.py
 │   ├── urls.py
-│   ├── asgi.py
 │   └── wsgi.py
 │
 ├── tasks/
 │   ├── migrations/
+│   │   ├── __init__.py
+│   │   ├── 0001_initial.py
+│   │   └── 0002_task_due_date_task_priority.py
+│   │
 │   ├── static/
 │   │   └── tasks/
 │   │       └── style.css
 │   │
 │   ├── templates/
 │   │   └── tasks/
-│   │       ├── base.html
-│   │       ├── login.html
-│   │       ├── register.html
-│   │       ├── dashboard.html
 │   │       ├── add_task.html
+│   │       ├── base.html
+│   │       ├── dashboard.html
 │   │       ├── edit_task.html
-│   │       └── profile.html
+│   │       ├── login.html
+│   │       ├── profile.html
+│   │       └── register.html
 │   │
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
 │   ├── models.py
-│   ├── views.py
+│   ├── tests.py
 │   ├── urls.py
-│   └── admin.py
+│   └── views.py
 │
-├── manage.py
 ├── .gitignore
+├── manage.py
 └── README.md
