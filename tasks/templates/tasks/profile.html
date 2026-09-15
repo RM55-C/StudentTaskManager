@@ -1,0 +1,86 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}
+Profile - Student Task Manager
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div class="form-container">
+
+        <h1 class="form-title">
+            👤 My Profile
+        </h1>
+
+
+        <div class="profile-item">
+
+            <span class="profile-label">
+                Username
+            </span>
+
+            <strong>
+                {{ user.username }}
+            </strong>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <span class="profile-label">
+                First Name
+            </span>
+
+            <strong>
+                {{ user.first_name|default:"Not provided" }}
+            </strong>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <span class="profile-label">
+                Last Name
+            </span>
+
+            <strong>
+                {{ user.last_name|default:"Not provided" }}
+            </strong>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <span class="profile-label">
+                Email
+            </span>
+
+            <strong>
+                {{ user.email|default:"Not provided" }}
+            </strong>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <a href="{% url 'dashboard' %}"
+               class="btn btn-primary">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

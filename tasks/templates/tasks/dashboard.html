@@ -1,0 +1,469 @@
+{% extends 'tasks/base.html' %}
+
+
+{% block title %}
+Dashboard - Student Task Manager
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+
+    <h1 class="page-title">
+        Welcome, {{ user.username }}! 👋
+    </h1>
+
+    <p class="page-subtitle">
+        Manage your tasks and stay organized.
+    </p>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <!-- TOTAL -->
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Tasks
+            </div>
+
+            <div class="stat-number">
+                {{ total_tasks }}
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETED -->
+
+        <div class="stat-card completed">
+
+            <div class="stat-title">
+                Completed
+            </div>
+
+            <div class="stat-number">
+                {{ completed_tasks }}
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="stat-card pending">
+
+            <div class="stat-title">
+                Pending
+            </div>
+
+            <div class="stat-number">
+                {{ pending_tasks }}
+            </div>
+
+        </div>
+
+
+        <!-- OVERDUE -->
+
+        <div class="stat-card overdue">
+
+            <div class="stat-title">
+                Overdue
+            </div>
+
+            <div class="stat-number">
+                {{ overdue_tasks }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-box">
+
+        <div class="progress-header">
+
+            <strong>
+                Overall Progress
+            </strong>
+
+            <span>
+                {{ completion_percentage }}%
+            </span>
+
+        </div>
+
+
+        <progress
+            class="progress-element"
+            value="{{ completion_percentage }}"
+            max="100">
+        </progress>
+
+    </div>
+
+
+    <!-- TASK HEADER -->
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            My Tasks
+        </h2>
+
+
+        <a
+            href="{% url 'add_task' %}"
+            class="btn btn-primary">
+
+            + Add New Task
+
+        </a>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <form
+        method="GET"
+        class="filter-box">
+
+
+        <!-- SEARCH -->
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="🔍 Search tasks..."
+            class="form-input"
+        >
+
+
+        <!-- STATUS FILTER -->
+
+        <select
+            name="status"
+            class="form-input">
+
+            <option value="">
+                All Status
+            </option>
+
+
+            <option
+                value="pending"
+                {% if selected_status == 'pending' %}
+                    selected
+                {% endif %}>
+
+                Pending
+
+            </option>
+
+
+            <option
+                value="completed"
+                {% if selected_status == 'completed' %}
+                    selected
+                {% endif %}>
+
+                Completed
+
+            </option>
+
+        </select>
+
+
+        <!-- PRIORITY FILTER -->
+
+        <select
+            name="priority"
+            class="form-input">
+
+            <option value="">
+                All Priorities
+            </option>
+
+
+            <option
+                value="high"
+                {% if selected_priority == 'high' %}
+                    selected
+                {% endif %}>
+
+                🔴 High
+
+            </option>
+
+
+            <option
+                value="medium"
+                {% if selected_priority == 'medium' %}
+                    selected
+                {% endif %}>
+
+                🟡 Medium
+
+            </option>
+
+
+            <option
+                value="low"
+                {% if selected_priority == 'low' %}
+                    selected
+                {% endif %}>
+
+                🟢 Low
+
+            </option>
+
+        </select>
+
+
+        <!-- SEARCH BUTTON -->
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+
+            Search
+
+        </button>
+
+
+        <!-- CLEAR BUTTON -->
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="btn btn-secondary">
+
+            Clear
+
+        </a>
+
+    </form>
+
+
+    <!-- TASK LIST -->
+
+    <div class="task-list">
+
+
+        {% for task in tasks %}
+
+
+        <!-- TASK CARD -->
+
+        <div
+            class="task-card
+            {% if task.completed %}
+                completed
+            {% elif task.priority == 'high' %}
+                high-priority
+            {% endif %}">
+
+
+            <!-- TASK HEADER -->
+
+            <div class="task-header">
+
+
+                <div>
+
+                    <!-- TITLE -->
+
+                    <h3 class="task-title">
+                        {{ task.title }}
+                    </h3>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <p class="task-description">
+
+                        {% if task.description %}
+
+                            {{ task.description }}
+
+                        {% else %}
+
+                            No description provided.
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <!-- TASK INFORMATION -->
+
+                    <div class="task-meta">
+
+
+                        <!-- PRIORITY -->
+
+                        <span
+                            class="priority {{ task.priority }}">
+
+                            {% if task.priority == 'high' %}
+
+                                🔴 High Priority
+
+                            {% elif task.priority == 'medium' %}
+
+                                🟡 Medium Priority
+
+                            {% else %}
+
+                                🟢 Low Priority
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <!-- DUE DATE -->
+
+                        {% if task.due_date %}
+
+                            <span class="due-date">
+
+                                📅 Due:
+                                {{ task.due_date|date:"d M Y" }}
+
+                            </span>
+
+
+                            <!-- OVERDUE -->
+
+                            {% if task.is_overdue %}
+
+                                <span class="overdue-label">
+
+                                    ⚠️ Overdue
+
+                                </span>
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                {% if task.completed %}
+
+                    <span class="status completed">
+
+                        ✓ Completed
+
+                    </span>
+
+                {% else %}
+
+                    <span class="status pending">
+
+                        ⏳ Pending
+
+                    </span>
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="task-actions">
+
+
+                {% if not task.completed %}
+
+                    <a
+                        href="{% url 'complete_task' task.id %}"
+                        class="btn btn-success">
+
+                        ✓ Mark Complete
+
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'edit_task' task.id %}"
+                    class="btn btn-warning">
+
+                    ✏ Edit
+
+                </a>
+
+
+                <a
+                    href="{% url 'delete_task' task.id %}"
+                    class="btn btn-danger">
+
+                    🗑 Delete
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <h3>
+                No tasks found
+            </h3>
+
+            <p>
+                You don't have any tasks matching your search or filters.
+            </p>
+
+            <br>
+
+            <a
+                href="{% url 'add_task' %}"
+                class="btn btn-primary">
+
+                + Create Task
+
+            </a>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+{% endblock %}
